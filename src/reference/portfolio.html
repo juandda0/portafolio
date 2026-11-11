@@ -26,6 +26,7 @@
   --cola: #db2777;
   --unimarket: #2563eb;
   --tripcalc: #0891b2;
+  --ribu: #0c0c0d;
   --f-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -42,7 +43,7 @@
 :root:not([data-theme="light"]) {
   --bg: #0b0b0c; --surface: #131315; --raised: #1a1a1d; --line: #232326; --line-strong: #2f2f33;
   --fg: #ededee; --muted: #9a9aa0; --faint: #6a6a70; --accent: #6ea0ff; --ok: #4ade80;
-  --biomech: #f0464d; --sigcorp: #4db37a; --sgo: #5a86ff; --ceti: #ff8f2b; --sonrisa: #8b85ff; --dino: #a78bfa; --cola: #f472b6; --unimarket: #60a5fa; --tripcalc: #22d3ee;
+  --biomech: #f0464d; --sigcorp: #4db37a; --sgo: #5a86ff; --ceti: #ff8f2b; --sonrisa: #8b85ff; --dino: #a78bfa; --cola: #f472b6; --unimarket: #60a5fa; --tripcalc: #22d3ee; --ribu: #ededee;
   color-scheme: dark;
 }
 
@@ -341,7 +342,7 @@ ul { margin: 0; padding: 0; }
 }
 
 /* Premios */
-.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 960px) { .awards { grid-template-columns: minmax(0, 1fr); } }
 .award {
   display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; padding: 24px;
@@ -658,8 +659,8 @@ ul { margin: 0; padding: 0; }
         </div>
         <dl class="stats rise d4">
           <div><dt><span lang="es">años de experiencia</span><span lang="en">years of experience</span></dt><dd>3</dd></div>
-          <div><dt><span lang="es">proyectos publicados</span><span lang="en">shipped projects</span></dt><dd>6</dd></div>
-          <div><dt><span lang="es">premios</span><span lang="en">awards</span></dt><dd>3</dd></div>
+          <div><dt><span lang="es">proyectos publicados</span><span lang="en">shipped projects</span></dt><dd>7</dd></div>
+          <div><dt><span lang="es">premios</span><span lang="en">awards</span></dt><dd>4</dd></div>
         </dl>
       </div>
 
@@ -1052,19 +1053,73 @@ ul { margin: 0; padding: 0; }
       <div class="carousel" data-carousel>
         <div class="car-bar">
           <div class="car-tabs" role="tablist" aria-label="Proyectos personales">
+            <button type="button" role="tab" id="tab-p-ribu" style="--pc: var(--ribu)">Ribu</button>
             <button type="button" role="tab" id="tab-p-ceti" style="--pc: var(--ceti)">CETI</button>
             <button type="button" role="tab" id="tab-p-cola" style="--pc: var(--cola)"><span lang="es">La cola</span><span lang="en">The queue</span></button>
             <button type="button" role="tab" id="tab-p-unimarket" style="--pc: var(--unimarket)">Unimarket</button>
             <button type="button" role="tab" id="tab-p-tripcalc" style="--pc: var(--tripcalc)">TripCalc</button>
           </div>
           <div class="car-nav">
-            <span class="car-count mono" aria-live="polite"><b>01</b> / 04</span>
+            <span class="car-count mono" aria-live="polite"><b>01</b> / 05</span>
             <button type="button" class="icon-btn" data-car="-1" aria-label="Proyecto anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
             <button type="button" class="icon-btn" data-car="1" aria-label="Proyecto siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
         </div>
 
         <div class="car-track">
+          <!-- ribu -->
+          <article class="proj slide" role="tabpanel" aria-labelledby="tab-p-ribu" style="--pc: var(--ribu)">
+            <header class="proj-head">
+              <div class="eyebrow">
+                <span class="period"><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></span>
+              </div>
+              <h3>Ribu</h3>
+              <p class="proj-role"><span lang="es">Team Lead e Integración · equipo de 5 · 1.er lugar en la Hackathon API WARS</span><span lang="en">Team Lead &amp; Integration · team of 5 · 1st place at the API WARS Hackathon</span></p>
+            </header>
+            <div class="proj-body">
+              <div class="gallery" data-gallery>
+                <button type="button" class="g-main" aria-label="Ampliar imagen">
+                  <img src="img/ribu-video-poster.webp" alt="Ribu para restaurantes (video)" width="1600" height="900" loading="lazy">
+                  <span class="g-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+                </button>
+                <div class="g-cap"><span class="t"></span><span class="n"></span></div>
+                <div class="g-thumbs">
+                  <button type="button" data-video="media/ribu.mp4" data-src="img/ribu-video-poster.webp" data-es="Ribu para restaurantes (video)" data-en="Ribu for restaurants (video)"><img src="img/ribu-video-poster.webp" alt="" loading="lazy"></button>
+                  <button type="button" data-src="img/ribu-1-portada.webp" data-es="Carta de la mesa, cobro con Bre-B y factura validada por la DIAN" data-en="Table menu, Bre-B payment and DIAN-validated e-invoice"><img src="img/ribu-1-portada.webp" alt="" loading="lazy"></button>
+                  <button type="button" data-src="img/ribu-2-personal.webp" data-es="Mesero, cocina y administración" data-en="Waiter, kitchen and admin views"><img src="img/ribu-2-personal.webp" alt="" loading="lazy"></button>
+                  <button type="button" data-src="img/ribu-3-cuenta.webp" data-es="Propina, dividir la cuenta y seguimiento del pedido" data-en="Tip, bill splitting and order tracking"><img src="img/ribu-3-cuenta.webp" alt="" loading="lazy"></button>
+                </div>
+              </div>
+              <div class="proj-text">
+                <div class="proj-more">
+                <p class="lede" lang="es">Pedidos, pagos y facturación electrónica de un restaurante desde la mesa. Cada mesa tiene un sticker con NFC y QR: el cliente pide, el mesero confirma, la cocina prepara, se paga con Factus Pay y la factura electrónica sale sola con Factus v2.</p>
+                <p class="lede" lang="en">Restaurant ordering, payments and e-invoicing from the table. Each table has an NFC and QR sticker: the guest orders, the waiter confirms, the kitchen cooks, the bill is paid with Factus Pay and the e-invoice is issued automatically with Factus v2.</p>
+                <ul class="bullets" lang="es">
+                  <li>Integré las dos APIs con <strong>una sola referencia</strong>: el id del pago es la referencia del recaudo en Factus Pay y de la factura en Factus v2, así cada cobro queda ligado a su factura.</li>
+                  <li>La factura solo se emite con el <strong>pago confirmado</strong>: el webhook avisa, pero el backend lo comprueba consultando la API. Un estado propio de pagada sin factura permite reintentar sin facturar dos veces, y las correcciones van con notas crédito y débito.</li>
+                  <li>Backend en Hono sobre Cloud Functions: es lo único que escribe datos y lo único que tiene las credenciales, guardadas en Secret Manager. La web en React lee Firestore en vivo.</li>
+                </ul>
+                <ul class="bullets" lang="en">
+                  <li>Tied both APIs together with <strong>a single reference</strong>: the payment id is the reference of the Factus Pay collection and of the Factus v2 invoice, so every payment maps to its invoice.</li>
+                  <li>The invoice is only issued once the <strong>payment is confirmed</strong>: the webhook notifies, but the backend verifies by querying the API. A dedicated paid-but-not-invoiced state allows retries without double invoicing, and corrections go through credit and debit notes.</li>
+                  <li>Hono backend on Cloud Functions: the only piece that writes data and the only one holding the credentials, kept in Secret Manager. The React web app reads Firestore live.</li>
+                </ul>
+                <p class="also"><span class="lbl"><span lang="es">Equipo</span><span lang="en">Team</span></span><span lang="es">lideré a 5 personas con roles por módulo, pull requests pequeños cada 30 a 45 minutos y CI con pruebas antes de fusionar.</span><span lang="en">led 5 people with one role per module, small pull requests every 30 to 45 minutes and CI with tests before merging.</span></p>
+                <p class="also"><span class="lbl"><span lang="es">IA</span><span lang="en">AI</span></span><span lang="es">cada integrante trabajó con su agente de IA sobre contratos compartidos y un AGENTS.md con las reglas de las APIs.</span><span lang="en">each teammate worked with their own AI agent on shared contracts and an AGENTS.md with the API rules.</span></p>
+                <ul class="chips" aria-label="Stack">
+                  <li>TypeScript</li><li>React</li><li>Hono</li><li>Cloud Functions</li><li>Firestore</li><li>Firebase Auth</li><li>Factus v2</li><li>Factus Pay</li><li>Vitest</li>
+                </ul>
+                </div>
+                <button type="button" class="more-btn" aria-expanded="false" hidden><span class="m-closed"><span lang="es">Leer más</span><span lang="en">Read more</span></span><span class="m-open"><span lang="es">Ver menos</span><span lang="en">Show less</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+                <div class="proj-links">
+                  <a class="btn" href="https://ribu-co.web.app" target="_blank" rel="noopener"><span lang="es">Abrir Ribu</span><span lang="en">Open Ribu</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  <a class="btn ghost" href="https://www.instagram.com/p/DfW9ti8xF8W/" target="_blank" rel="noopener"><span lang="es">Ver pitch</span><span lang="en">Watch the pitch</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  <a class="btn ghost" href="https://github.com/ribu-co/ribu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg><span lang="es">Ver en GitHub</span><span lang="en">View on GitHub</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <!-- ceti -->
           <article class="proj slide" role="tabpanel" aria-labelledby="tab-p-ceti" style="--pc: var(--ceti)">
             <header class="proj-head">
@@ -1278,6 +1333,19 @@ ul { margin: 0; padding: 0; }
         <p lang="en">Recognition for technology and innovation projects.</p>
       </div>
       <div class="awards">
+        <article class="award">
+          <div class="when"><span>Hackathon</span><span class="period"><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></span></div>
+          <div class="place"><span lang="es">1.er lugar</span><span lang="en">1st place</span></div>
+          <div>
+            <h3>Hackathon API WARS <small><span lang="es">HALLTEC y Universidad Cooperativa de Colombia · Ribu, como Team Lead</span><span lang="en">HALLTEC and Universidad Cooperativa de Colombia · Ribu, as Team Lead</span></small></h3>
+            <p style="margin-top:12px" lang="es">Equipo de 5 en representación de la Universidad de Córdoba. Ribu lleva el pedido, el pago con Factus Pay y la factura electrónica con Factus v2 desde la mesa del restaurante.</p>
+            <p style="margin-top:12px" lang="en">Team of 5 representing Universidad de Córdoba. Ribu handles the order, the Factus Pay payment and the Factus v2 e-invoice right from the restaurant table.</p>
+          </div>
+          <div class="src">
+            <a href="https://www.instagram.com/p/DfW9ti8xF8W/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span lang="es">Ver pitch</span><span lang="en">Watch the pitch</span></a>
+            <a href="https://ribu-co.web.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span lang="es">Abrir la app</span><span lang="en">Open the app</span></a>
+          </div>
+        </article>
         <article class="award">
           <div class="when"><span>TechU Montería</span><span class="period"><span lang="es">may 2025</span><span lang="en">May 2025</span></span></div>
           <div class="place"><span lang="es">Ganador</span><span lang="en">Winner</span></div>
