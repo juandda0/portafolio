@@ -14,8 +14,8 @@ GEIST = ROOT / 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-n
 MONO = ROOT / 'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2'
 
 TEXT = {
-    'es': {'status': 'DISPONIBLE · REMOTO · TIEMPO COMPLETO', 'role': 'Desarrollador Full-Stack'},
-    'en': {'status': 'AVAILABLE · REMOTE · FULL-TIME', 'role': 'Full-Stack Developer'},
+    'es': {'status': 'DISPONIBLE · REMOTO · TIEMPO COMPLETO', 'role': 'Full-Stack · productos con IA'},
+    'en': {'status': 'AVAILABLE · REMOTE · FULL-TIME', 'role': 'Full-Stack · AI products'},
 }
 BG, SURFACE, LINE, FG, MUTED, FAINT, OK = '#0b0b0c', '#131315', '#2f2f33', '#ededee', '#9a9aa0', '#6a6a70', '#4ade80'
 

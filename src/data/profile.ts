@@ -15,13 +15,13 @@ export const pagePath = (lang: Lang) => (lang === 'es' ? '/' : '/en/');
 
 export const pageMeta = {
   es: {
-    title: 'Juan Diego Díaz Avendaño · Desarrollador Full-Stack',
-    description: 'Juan Diego Díaz Avendaño, desarrollador full-stack (Java, Spring Boot, React, React Native). Montería, Colombia. Remoto.',
+    title: 'Juan Diego Díaz Avendaño · Desarrollador Full-Stack · productos con IA',
+    description: 'Juan Diego Díaz Avendaño, desarrollador full-stack que integra IA en productos (Java, Spring Boot, TypeScript, React, React Native, LLM). Montería, Colombia. Remoto.',
     ogAlt: 'Juan Diego Díaz Avendaño, desarrollador full-stack: Java, Spring Boot, React, React Native',
   },
   en: {
-    title: 'Juan Diego Díaz Avendaño · Full-Stack Developer',
-    description: 'Juan Diego Díaz Avendaño, full-stack developer (Java, Spring Boot, React, React Native). Montería, Colombia. Remote.',
+    title: 'Juan Diego Díaz Avendaño · Full-Stack Product Engineer · AI-integrated products',
+    description: 'Juan Diego Díaz Avendaño, full-stack product engineer who builds AI into products (Java, Spring Boot, TypeScript, React, React Native, LLMs). Montería, Colombia. Remote.',
     ogAlt: 'Juan Diego Díaz Avendaño, full-stack developer: Java, Spring Boot, React, React Native',
   },
 } as const;
