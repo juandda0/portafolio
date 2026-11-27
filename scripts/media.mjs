@@ -13,7 +13,7 @@ const MEDIA = 'public/media';
 
 const videos = [
   { src: 'freelance/Proyecto odontologia-saas/anuncio-sonrisa/out/sonrisa-un-dia-16x9.mp4', out: 'sonrisa.mp4', scale: '1280:-2', crf: 30 },
-  { src: 'freelance/Biomech/design/tutorial-atleta/biomech-tutorial-atleta.mp4', out: 'biomech.mp4', scale: '540:-2', crf: 30 },
+  { src: 'Proyectos personales/motion-graphics-ia/biomech-promo/out/biomech-promo-funciones.mp4', out: 'biomech.mp4', scale: '540:-2', crf: 30, fps: 30 },
   { src: 'Proyectos personales/PurpleDinosaur/promo/out/purple-dino-trailer.mp4', out: 'purple-dino.mp4', scale: '1280:-2', crf: 32 },
   { src: 'hackaton/ribu-restaurantes-16x9.mp4', out: 'ribu.mp4', scale: '1280:-2', crf: 30 },
   // Versiones en inglés: /en/ las muestra en lugar de las de español (atributos *-en en la referencia).
