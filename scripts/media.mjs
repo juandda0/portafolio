@@ -16,11 +16,22 @@ const videos = [
   { src: 'freelance/Biomech/design/tutorial-atleta/biomech-tutorial-atleta.mp4', out: 'biomech.mp4', scale: '540:-2', crf: 30 },
   { src: 'Proyectos personales/PurpleDinosaur/promo/out/purple-dino-trailer.mp4', out: 'purple-dino.mp4', scale: '1280:-2', crf: 32 },
   { src: 'hackaton/ribu-restaurantes-16x9.mp4', out: 'ribu.mp4', scale: '1280:-2', crf: 30 },
+  // Versiones en inglés: /en/ las muestra en lugar de las de español (atributos *-en en la referencia).
+  { src: 'Proyectos personales/motion-graphics-ia/biomech-promo/out/biomech-promo-funciones-en.mp4', out: 'biomech-en.mp4', scale: '540:-2', crf: 30, fps: 30 },
+  { src: 'ceti/videos/out/ceti-jovenes-16x9.mp4', out: 'ceti.mp4', scale: '1280:-2', crf: 30, fps: 30 },
+  { src: 'ceti/videos/out/ceti-jovenes-16x9-en.mp4', out: 'ceti-en.mp4', scale: '1280:-2', crf: 30, fps: 30 },
+  { src: 'Proyectos personales/motion-graphics-ia/gasto-ia-promo/out/gasto-ia-promo-v3-horizontal.mp4', out: 'capped.mp4', scale: '1280:-2', crf: 30, fps: 30 },
+  { src: 'Proyectos personales/motion-graphics-ia/gasto-ia-promo/out/gasto-ia-promo-v3-horizontal-en.mp4', out: 'capped-en.mp4', scale: '1280:-2', crf: 30, fps: 30 },
 ];
+
+// npm run media -- capped.mp4 ceti.mp4  →  solo esos archivos
+const only = process.argv.slice(2);
 
 mkdirSync(MEDIA, { recursive: true });
 for (const v of videos) {
-  execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', join(ME, v.src), '-vf', `scale=${v.scale}`, '-c:v', 'libx264',
+  if (only.length && !only.includes(v.out)) continue;
+  const vf = v.fps ? `scale=${v.scale},fps=${v.fps}` : `scale=${v.scale}`;
+  execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', join(ME, v.src), '-vf', vf, '-c:v', 'libx264',
     '-preset', 'slow', '-crf', String(v.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k',
     '-movflags', '+faststart', join(MEDIA, v.out)], { stdio: 'inherit' });
   console.log('video', v.out);

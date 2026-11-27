@@ -46,7 +46,7 @@ export function structuredData(lang: Lang, page: Page) {
   const [startDate, endDate] = text(one(job, '.period')).split('–').map(monthYear);
 
   const projects = querySelectorAll(doc, '#proyectos-personales article').flatMap((a) => {
-    const repo = querySelectorAll(a, 'a').find((l) => /^https:\/\/github\.com\/juandda0\/[\w.-]+$/.test(l.attributes.href ?? ''));
+    const repo = querySelectorAll(a, 'a').find((l) => /^https:\/\/github\.com\/juandda0\/[\w.-]+(\/tree\/[\w.-]+)?$/.test(l.attributes.href ?? ''));
     if (!repo) return [];
     return [{
       '@type': 'SoftwareSourceCode',

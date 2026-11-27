@@ -27,6 +27,7 @@
   --unimarket: #2563eb;
   --tripcalc: #0891b2;
   --ribu: #0c0c0d;
+  --capped: #059669;
   --f-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -43,7 +44,7 @@
 :root:not([data-theme="light"]) {
   --bg: #0b0b0c; --surface: #131315; --raised: #1a1a1d; --line: #232326; --line-strong: #2f2f33;
   --fg: #ededee; --muted: #9a9aa0; --faint: #6a6a70; --accent: #6ea0ff; --ok: #4ade80;
-  --biomech: #f0464d; --sigcorp: #4db37a; --sgo: #5a86ff; --ceti: #ff8f2b; --sonrisa: #8b85ff; --dino: #a78bfa; --cola: #f472b6; --unimarket: #60a5fa; --tripcalc: #22d3ee; --ribu: #ededee;
+  --biomech: #f0464d; --sigcorp: #4db37a; --sgo: #5a86ff; --ceti: #ff8f2b; --sonrisa: #8b85ff; --dino: #a78bfa; --cola: #f472b6; --unimarket: #60a5fa; --tripcalc: #22d3ee; --ribu: #ededee; --capped: #34d399;
   color-scheme: dark;
 }
 
@@ -945,12 +946,12 @@ ul { margin: 0; padding: 0; }
             <div class="proj-body">
               <div class="gallery" data-gallery>
                 <button type="button" class="g-main" aria-label="Ampliar imagen">
-                  <img src="img/biomech-video-poster.webp" alt="Tutorial del atleta (video)" width="540" height="960" loading="lazy">
+                  <img src="img/biomech-video-poster.webp" src-en="img/biomech-en-video-poster.webp" alt="Tutorial del atleta (video)" alt-en="Biomech features promo (video)" width="540" height="960" loading="lazy">
                   <span class="g-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
                 </button>
                 <div class="g-cap"><span class="t"></span><span class="n"></span></div>
                 <div class="g-thumbs">
-                  <button type="button" data-video="media/biomech.mp4" data-portrait data-src="img/biomech-video-poster.webp" data-es="Tutorial del atleta (video)" data-en="Athlete walkthrough (video)"><img src="img/biomech-video-poster.webp" alt="" loading="lazy"></button>
+                  <button type="button" data-video="media/biomech.mp4" data-video-en="media/biomech-en.mp4" data-portrait data-src="img/biomech-video-poster.webp" data-src-en="img/biomech-en-video-poster.webp" data-es="Tutorial del atleta (video)" data-en="Biomech features promo (video)"><img src="img/biomech-video-poster.webp" lang="es" alt="" loading="lazy"><img src="img/biomech-en-video-poster.webp" lang="en" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/biomech-1-portada.webp" data-es="Biomech: apps de atletas y entrenadores" data-en="Biomech: athlete and trainer apps"><img src="img/biomech-1-portada.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/biomech-2-atleta.webp" data-es="Vista del atleta" data-en="Athlete view"><img src="img/biomech-2-atleta.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/biomech-3-entrenador.webp" data-es="Vista del entrenador" data-en="Trainer view"><img src="img/biomech-3-entrenador.webp" alt="" loading="lazy"></button>
@@ -1056,13 +1057,14 @@ ul { margin: 0; padding: 0; }
         <div class="car-bar">
           <div class="car-tabs" role="tablist" aria-label="Proyectos personales">
             <button type="button" role="tab" id="tab-p-ribu" style="--pc: var(--ribu)">Ribu</button>
+            <button type="button" role="tab" id="tab-p-capped" style="--pc: var(--capped)">Capped</button>
             <button type="button" role="tab" id="tab-p-ceti" style="--pc: var(--ceti)">CETI</button>
             <button type="button" role="tab" id="tab-p-cola" style="--pc: var(--cola)"><span lang="es">La cola</span><span lang="en">The queue</span></button>
             <button type="button" role="tab" id="tab-p-unimarket" style="--pc: var(--unimarket)">Unimarket</button>
             <button type="button" role="tab" id="tab-p-tripcalc" style="--pc: var(--tripcalc)">TripCalc</button>
           </div>
           <div class="car-nav">
-            <span class="car-count mono" aria-live="polite"><b>01</b> / 05</span>
+            <span class="car-count mono" aria-live="polite"><b>01</b> / 06</span>
             <button type="button" class="icon-btn" data-car="-1" aria-label="Proyecto anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
             <button type="button" class="icon-btn" data-car="1" aria-label="Proyecto siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
@@ -1122,6 +1124,56 @@ ul { margin: 0; padding: 0; }
             </div>
           </article>
 
+          <!-- capped -->
+          <article class="proj slide" role="tabpanel" aria-labelledby="tab-p-capped" style="--pc: var(--capped)">
+            <header class="proj-head">
+              <div class="eyebrow">
+                <span class="period"><span lang="es">oct 2026 – nov 2026</span><span lang="en">Oct 2026 – Nov 2026</span></span>
+              </div>
+              <h3>Capped</h3>
+              <p class="proj-role"><span lang="es">Desarrollador Full-Stack · de punta a punta · nació en el curso de Programación Lineal</span><span lang="en">Full-Stack Developer · end to end · started as a Linear Programming course project</span></p>
+            </header>
+            <div class="proj-body">
+              <div class="gallery" data-gallery>
+                <button type="button" class="g-main" aria-label="Ampliar imagen">
+                  <img src="img/capped-video-poster.webp" src-en="img/capped-en-video-poster.webp" alt="Capped en un minuto (video)" alt-en="Capped in under a minute (video)" width="1600" height="900" loading="lazy">
+                  <span class="g-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+                </button>
+                <div class="g-cap"><span class="t"></span><span class="n"></span></div>
+                <div class="g-thumbs">
+                  <button type="button" data-video="media/capped.mp4" data-video-en="media/capped-en.mp4" data-src="img/capped-video-poster.webp" data-src-en="img/capped-en-video-poster.webp" data-es="Capped en un minuto (video)" data-en="Capped in under a minute (video)"><img src="img/capped-video-poster.webp" lang="es" alt="" loading="lazy"><img src="img/capped-en-video-poster.webp" lang="en" alt="" loading="lazy"></button>
+                  <button type="button" data-src="img/capped-1-panel-oscuro-en.webp" data-es="Panel en vivo con una empresa de prueba (modo oscuro, en inglés)" data-en="Live dashboard with a test company (dark mode)"><img src="img/capped-1-panel-oscuro-en.webp" alt="" loading="lazy"></button>
+                  <button type="button" data-src="img/capped-2-panel-claro.webp" data-src-en="img/capped-2-panel-claro-en.webp" data-es="Panel en vivo con una empresa de prueba (modo claro)" data-en="Live dashboard with a test company (light mode)"><img src="img/capped-2-panel-claro.webp" lang="es" alt="" loading="lazy"><img src="img/capped-2-panel-claro-en.webp" lang="en" alt="" loading="lazy"></button>
+                </div>
+              </div>
+              <div class="proj-text">
+                <div class="proj-more">
+                <p class="lede" lang="es">Capped (en español, Gasto en IA bajo control) le muestra a una empresa cuánto gasta en IA cada programador, en vivo: Claude Code, Cursor, OpenAI y Gemini, con topes por persona, alertas y un plan mensual que sale de un modelo de programación lineal. Empezó como proyecto final del curso de Programación Lineal y lo convertí en un producto para empresas.</p>
+                <p class="lede" lang="en">Capped shows a company how much each developer spends on AI, live: Claude Code, Cursor, OpenAI and Gemini, with per-person caps, alerts and a monthly plan produced by a linear programming model. It started as my final project for a Linear Programming course, and I turned it into a product for companies.</p>
+                <ul class="bullets" lang="es">
+                  <li>Integración nativa con Claude Code: su <strong>telemetría OTLP</strong> llega a una Cloud Function de ingesta con el token de la empresa, el gasto se asigna a cada persona por su correo y el panel se actualiza en vivo con Firestore. Cursor, OpenAI y Gemini CLI se sincronizan cada hora desde sus APIs.</li>
+                  <li>El plan sale de una <strong>cadena de modelos</strong>: método húngaro para el plan de cada programador, Simplex para cuánto gastar, transporte para con qué pagar, y sensibilidad y dual simplex para el recorte. Lo validé contra un solo modelo que lo junta todo, con diferencia 0.</li>
+                  <li>Backend en Python 3.13 sobre Cloud Functions, por capas (dominio, aplicación, infraestructura e interfaz), con 125 pruebas, claves de administración cifradas y cierre de mes según la zona horaria de cada empresa.</li>
+                </ul>
+                <ul class="bullets" lang="en">
+                  <li>Native Claude Code integration: its <strong>OTLP telemetry</strong> reaches an ingestion Cloud Function with the company's token, spend is assigned to each person by email, and the dashboard updates live with Firestore. Cursor, OpenAI and Gemini CLI sync every hour from their APIs.</li>
+                  <li>The plan comes from a <strong>chain of models</strong>: the Hungarian method picks each developer's plan, Simplex sets how much to spend, a transportation model decides how to pay, and sensitivity analysis and dual simplex drive the cuts. I validated it against a single model that combines everything, with zero difference.</li>
+                  <li>Python 3.13 backend on Cloud Functions, in layers (domain, application, infrastructure and interface), with 125 tests, encrypted admin keys and month-end close in each company's time zone.</li>
+                </ul>
+                <p class="also"><span class="lbl"><span lang="es">Resultado</span><span lang="en">Result</span></span><span lang="es">con una empresa de prueba de 14 programadores, el plan baja la factura de IA un 42 %.</span><span lang="en">with a 14-developer test company, the plan cuts the AI bill by 42%.</span></p>
+                <p class="also"><span class="lbl"><span lang="es">IA</span><span lang="en">AI</span></span><span lang="es">la construí con un agente que probó cada flujo en los emuladores de Firebase, en español e inglés, en modo claro y oscuro y a 375 px, antes de desplegar.</span><span lang="en">built with an agent that tested every flow against the Firebase emulators, in Spanish and English, light and dark mode and at 375 px, before deploying.</span></p>
+                <ul class="chips" aria-label="Stack">
+                  <li>Python</li><li>Cloud Functions</li><li>Firestore</li><li>JavaScript</li><li>OpenTelemetry</li><li><span lang="es">Programación lineal</span><span lang="en">Linear programming</span></li>
+                </ul>
+                </div>
+                <button type="button" class="more-btn" aria-expanded="false" hidden><span class="m-closed"><span lang="es">Leer más</span><span lang="en">Read more</span></span><span class="m-open"><span lang="es">Ver menos</span><span lang="en">Show less</span></span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+                <div class="proj-links">
+                  <a class="btn" href="https://github.com/juandda0/gasto-ia-bajo-control/tree/producto-firebase" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg><span lang="es">Ver en GitHub</span><span lang="en">View on GitHub</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <!-- ceti -->
           <article class="proj slide" role="tabpanel" aria-labelledby="tab-p-ceti" style="--pc: var(--ceti)">
             <header class="proj-head">
@@ -1134,11 +1186,12 @@ ul { margin: 0; padding: 0; }
             <div class="proj-body">
               <div class="gallery" data-gallery>
                 <button type="button" class="g-main" aria-label="Ampliar imagen">
-                  <img src="img/ceti-1-portada.webp" alt="CETI: aprende finanzas como un juego" width="1600" height="900" loading="lazy">
+                  <img src="img/ceti-video-poster.webp" src-en="img/ceti-en-video-poster.webp" alt="CETI para jóvenes (video)" alt-en="CETI for young people (video)" width="1600" height="900" loading="lazy">
                   <span class="g-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
                 </button>
                 <div class="g-cap"><span class="t"></span><span class="n"></span></div>
                 <div class="g-thumbs">
+                  <button type="button" data-video="media/ceti.mp4" data-video-en="media/ceti-en.mp4" data-src="img/ceti-video-poster.webp" data-src-en="img/ceti-en-video-poster.webp" data-es="CETI para jóvenes (video)" data-en="CETI for young people (video)"><img src="img/ceti-video-poster.webp" lang="es" alt="" loading="lazy"><img src="img/ceti-en-video-poster.webp" lang="en" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/ceti-1-portada.webp" data-es="CETI: aprende finanzas como un juego" data-en="CETI: learn finance like a game"><img src="img/ceti-1-portada.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/ceti-2-aprender.webp" data-es="Galaxia, mapa y lección" data-en="Galaxy, map and lesson"><img src="img/ceti-2-aprender.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/ceti-3-finanzas.webp" data-es="Bóveda, metas y gráficas" data-en="Vault, goals and charts"><img src="img/ceti-3-finanzas.webp" alt="" loading="lazy"></button>
@@ -1558,6 +1611,8 @@ ul { margin: 0; padding: 0; }
   }
 
   /* Galerías (imágenes y video) */
+  // Un atributo con pareja «-en» (data-src-en, data-video-en) usa esa versión cuando la página está en inglés.
+  function pick(el, a) { return lang === 'en' && el.hasAttribute(a + '-en') ? el.getAttribute(a + '-en') : el.getAttribute(a); }
   var videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { en.target._g.visible = en.isIntersecting; en.target._g.sync(); });
   }, { threshold: 0.5 }) : null;
@@ -1571,6 +1626,7 @@ ul { margin: 0; padding: 0; }
     var g = { i: 0, thumbs: thumbs, visible: !videoObserver };
     var stage = null, video = null, sound = null;
     g.text = function (k) { return thumbs[k].getAttribute('data-' + lang); };
+    g.src = function (k) { return pick(thumbs[k], 'data-src'); };
     g.isVideo = function (k) { return thumbs[k].hasAttribute('data-video'); };
 
     if (thumbs.some(function (t) { return t.hasAttribute('data-video'); })) {
@@ -1607,15 +1663,15 @@ ul { margin: 0; padding: 0; }
     };
     g.render = function () {
       var t = thumbs[g.i], isVid = g.isVideo(g.i);
-      if (img.getAttribute('src') !== t.getAttribute('data-src')) img.setAttribute('src', t.getAttribute('data-src'));
+      if (img.getAttribute('src') !== g.src(g.i)) img.setAttribute('src', g.src(g.i));
       img.alt = g.text(g.i);
       if (stage) {
         main.hidden = isVid;
         stage.hidden = !isVid;
-        if (isVid && video.getAttribute('src') !== t.getAttribute('data-video')) {
+        if (isVid && video.getAttribute('src') !== pick(t, 'data-video')) {
           video.muted = true;
-          video.poster = t.getAttribute('data-src');
-          video.src = t.getAttribute('data-video');
+          video.poster = g.src(g.i);
+          video.src = pick(t, 'data-video');
           stage.classList.toggle('portrait', t.hasAttribute('data-portrait'));
         }
         if (isVid) video.setAttribute('aria-label', g.text(g.i));
@@ -1643,7 +1699,7 @@ ul { margin: 0; padding: 0; }
 
   function renderLb() {
     var g = current, t = g.thumbs[g.i];
-    lbImg.src = t.getAttribute('data-src');
+    lbImg.src = pick(t, 'data-src');
     lbImg.alt = g.text(g.i);
     lbCap.textContent = String(g.i + 1).padStart(2, '0') + ' / ' + String(g.thumbs.length).padStart(2, '0') + ' · ' + g.text(g.i);
     document.getElementById('lb-close').setAttribute('aria-label', lang === 'es' ? 'Cerrar' : 'Close');

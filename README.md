@@ -44,5 +44,5 @@ Para publicar un cambio de diseño o contenido: `npm run sync`, revisar con `npm
 ## Otros archivos
 
 - `public/cv/`: CV en PDF que se descargan desde el sitio (versiones web, sin teléfono).
-- `public/media/`: videos (H.264, se cargan solo cuando el proyecto está en pantalla).
+- `public/media/`: videos (H.264, se cargan solo cuando el proyecto está en pantalla). Si un video o una captura tiene versión en inglés, la referencia lleva el atributo con su pareja `-en` (`data-video-en`, `data-src-en`, `src-en`, `alt-en`): `/en/` usa esa y `/` la de español; si no hay versión en inglés, ambas URL muestran la misma.
 - `firebase.json`: caché larga para `/_astro/**`, `Content-Type` de `.md` y `llms.txt` (con `X-Robots-Tag: noindex` para que no compitan con el HTML en los buscadores) y cabeceras básicas.

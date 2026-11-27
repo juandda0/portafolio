@@ -35,7 +35,7 @@ async function replaceAsync(text: string, re: RegExp, fn: (...m: string[]) => Pr
   return text.replace(re, () => out.shift()!);
 }
 
-// Quita del HTML los elementos (y los atributos data-es/data-en) del otro idioma. Se recorta sobre el
+// Quita del HTML los elementos (y los atributos data-es/data-en o x-en) del otro idioma. Se recorta sobre el
 // texto original con las posiciones del parser, así el resto del HTML queda byte a byte igual.
 function keepLanguage(html: string, lang: Lang) {
   const other = lang === 'es' ? 'en' : 'es';
@@ -59,7 +59,10 @@ function keepLanguage(html: string, lang: Lang) {
     pos = end;
   }
   out += html.slice(pos);
-  return out.replace(new RegExp(` data-${other}="[^"]*"`, 'g'), '');
+  return out
+    .replace(new RegExp(` data-${other}="[^"]*"`, 'g'), '')
+    // Pareja de atributos `x="…" x-en="…"` (videos, pósters y capturas por idioma): queda solo `x` con el valor del idioma.
+    .replace(/ ([\w-]+)="([^"]*)" \1-en="([^"]*)"/g, (_m, name, es, en) => ` ${name}="${lang === 'en' ? en : es}"`);
 }
 
 // Marcado de la página en un solo idioma, antes de optimizar imágenes (lo usan también las
