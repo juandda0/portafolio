@@ -22,6 +22,9 @@ const videos = [
   { src: 'ceti/videos/out/ceti-jovenes-16x9-en.mp4', out: 'ceti-en.mp4', scale: '1280:-2', crf: 30, fps: 30 },
   { src: 'Proyectos personales/motion-graphics-ia/gasto-ia-promo/out/gasto-ia-promo-v3-horizontal.mp4', out: 'capped.mp4', scale: '1280:-2', crf: 30, fps: 30 },
   { src: 'Proyectos personales/motion-graphics-ia/gasto-ia-promo/out/gasto-ia-promo-v3-horizontal-en.mp4', out: 'capped-en.mp4', scale: '1280:-2', crf: 30, fps: 30 },
+  { src: 'freelance/Proyecto odontologia-saas/anuncio-sonrisa/out/sonrisa-un-dia-16x9-en.mp4', out: 'sonrisa-en.mp4', scale: '1280:-2', crf: 30, fps: 30 },
+  // SGO solo tiene video en inglés: /en/ lo muestra y / se queda con las capturas.
+  { src: 'Proyectos personales/motion-graphics-ia/sgo-promo/out/sgo-promo-horizontal.mp4', out: 'sgo-en.mp4', scale: '1280:-2', crf: 30, fps: 30 },
 ];
 
 // npm run media -- capped.mp4 ceti.mp4  →  solo esos archivos

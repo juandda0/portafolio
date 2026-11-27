@@ -317,6 +317,8 @@ ul { margin: 0; padding: 0; }
 .g-thumbs button:hover { opacity: .9; }
 .g-thumbs button[aria-current="true"] { opacity: 1; border-color: var(--pc); box-shadow: 0 0 0 1px var(--pc); }
 .g-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+/* Una miniatura más solo en inglés (p. ej. SGO, cuyo video solo existe en inglés) */
+:root[data-lang="en"] .g-thumbs.en-extra { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 
 /* Sonrisa: tarjeta de módulos en lugar de capturas */
 .modules {
@@ -840,12 +842,12 @@ ul { margin: 0; padding: 0; }
             <div class="proj-body">
               <div class="gallery" data-gallery>
                 <button type="button" class="g-main" aria-label="Ampliar imagen">
-                  <img src="img/sonrisa-video-poster.webp" alt="Un día en Sonrisa (video)" width="1600" height="900" loading="lazy">
+                  <img src="img/sonrisa-video-poster.webp" src-en="img/sonrisa-en-video-poster.webp" alt="Un día en Sonrisa (video)" alt-en="A day in Sonrisa (video)" width="1600" height="900" loading="lazy">
                   <span class="g-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
                 </button>
                 <div class="g-cap"><span class="t"></span><span class="n"></span></div>
                 <div class="g-thumbs">
-                  <button type="button" data-video="media/sonrisa.mp4" data-src="img/sonrisa-video-poster.webp" data-es="Un día en Sonrisa (video)" data-en="A day in Sonrisa (video)"><img src="img/sonrisa-video-poster.webp" alt="" loading="lazy"></button>
+                  <button type="button" data-video="media/sonrisa.mp4" data-video-en="media/sonrisa-en.mp4" data-src="img/sonrisa-video-poster.webp" data-src-en="img/sonrisa-en-video-poster.webp" data-es="Un día en Sonrisa (video)" data-en="A day in Sonrisa (video)"><img src="img/sonrisa-video-poster.webp" lang="es" alt="" loading="lazy"><img src="img/sonrisa-en-video-poster.webp" lang="en" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/sonrisa-1-portada.webp" data-es="Sonrisa: gestión de consultorios odontológicos" data-en="Sonrisa: dental practice management"><img src="img/sonrisa-1-portada.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/sonrisa-2-inicio.webp" data-es="Inicio del consultorio" data-en="Practice home"><img src="img/sonrisa-2-inicio.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/sonrisa-3-agenda.webp" data-es="Agenda semanal" data-en="Weekly schedule"><img src="img/sonrisa-3-agenda.webp" alt="" loading="lazy"></button>
@@ -892,11 +894,12 @@ ul { margin: 0; padding: 0; }
             <div class="proj-body">
               <div class="gallery" data-gallery>
                 <button type="button" class="g-main" aria-label="Ampliar imagen">
-                  <img src="img/sgo-1-portada.webp" alt="SGO: dashboard con KPIs" width="1600" height="900" loading="lazy">
+                  <img src="img/sgo-1-portada.webp" src-en="img/sgo-en-video-poster.webp" alt="SGO: dashboard con KPIs" alt-en="SGO: from a heavy Excel workflow to one app (video)" width="1600" height="900" loading="lazy">
                   <span class="g-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
                 </button>
                 <div class="g-cap"><span class="t"></span><span class="n"></span></div>
-                <div class="g-thumbs">
+                <div class="g-thumbs en-extra">
+                  <button type="button" lang="en" data-video="media/sgo-en.mp4" data-src="img/sgo-en-video-poster.webp" data-en="SGO: from a heavy Excel workflow to one app (video)"><img src="img/sgo-en-video-poster.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/sgo-1-portada.webp" data-es="SGO: dashboard con KPIs" data-en="SGO: KPI dashboard"><img src="img/sgo-1-portada.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/sgo-2-proyectos.webp" data-es="Proyectos" data-en="Projects"><img src="img/sgo-2-proyectos.webp" alt="" loading="lazy"></button>
                   <button type="button" data-src="img/sgo-3-proyecto-detalle.webp" data-es="Detalle de un proyecto" data-en="Project detail"><img src="img/sgo-3-proyecto-detalle.webp" alt="" loading="lazy"></button>
@@ -1622,14 +1625,17 @@ ul { margin: 0; padding: 0; }
     var img = main.querySelector('img');
     var cap = el.querySelector('.g-cap .t');
     var num = el.querySelector('.g-cap .n');
-    var thumbs = Array.prototype.slice.call(el.querySelectorAll('.g-thumbs button'));
+    var all = Array.prototype.slice.call(el.querySelectorAll('.g-thumbs button'));
+    // Una miniatura con lang="en" o lang="es" solo existe en ese idioma.
+    var forLang = function () { return all.filter(function (b) { return !b.hasAttribute('lang') || b.getAttribute('lang') === lang; }); };
+    var thumbs = forLang();
     var g = { i: 0, thumbs: thumbs, visible: !videoObserver };
     var stage = null, video = null, sound = null;
     g.text = function (k) { return thumbs[k].getAttribute('data-' + lang); };
     g.src = function (k) { return pick(thumbs[k], 'data-src'); };
     g.isVideo = function (k) { return thumbs[k].hasAttribute('data-video'); };
 
-    if (thumbs.some(function (t) { return t.hasAttribute('data-video'); })) {
+    if (all.some(function (t) { return t.hasAttribute('data-video'); })) {
       stage = document.createElement('div');
       stage.className = 'g-video';
       stage.hidden = true;
@@ -1662,6 +1668,9 @@ ul { margin: 0; padding: 0; }
       }
     };
     g.render = function () {
+      var prev = thumbs[g.i];
+      thumbs = g.thumbs = forLang();
+      g.i = Math.max(0, thumbs.indexOf(prev));
       var t = thumbs[g.i], isVid = g.isVideo(g.i);
       if (img.getAttribute('src') !== g.src(g.i)) img.setAttribute('src', g.src(g.i));
       img.alt = g.text(g.i);
@@ -1686,7 +1695,7 @@ ul { margin: 0; padding: 0; }
       });
       main.setAttribute('aria-label', (lang === 'es' ? 'Ampliar: ' : 'Enlarge: ') + g.text(g.i));
     };
-    thumbs.forEach(function (b, k) { b.addEventListener('click', function () { g.i = k; g.render(); }); });
+    all.forEach(function (b) { b.addEventListener('click', function () { g.i = thumbs.indexOf(b); g.render(); }); });
     main.addEventListener('click', function () { openLb(g); });
     galleries.push(g);
   });
